@@ -57,10 +57,14 @@ function LoginForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fingerprint: fp, deviceInfo: navigator.userAgent }),
       });
-      const check = await res.json();
-      if (!check.allowed) {
+      const check = await res.json().catch(() => ({}));
+      if (!res.ok || !check.allowed) {
         await supabase.auth.signOut();
-        toast.error("❌ Qurilmalar limiti oshildi. Akkaunt bloklandi. Admin bilan bog'laning.");
+        toast.error(
+          res.ok
+            ? "Qurilmalar limiti to'ldi. Admin bilan bog'laning."
+            : "Server xatosi. Birozdan keyin qayta urinib ko'ring."
+        );
         return;
       }
 
@@ -73,9 +77,29 @@ function LoginForm() {
   }
 
   async function getFingerprint(): Promise<string> {
-    const raw = [navigator.userAgent, navigator.language, screen.width + "x" + screen.height, navigator.platform].join("|");
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+    const KEY = "bm_device_id";
+    let id: string | null = null;
+
+    try { id = localStorage.getItem(KEY); } catch {}
+
+    if (!id) {
+      const m = document.cookie.match(new RegExp("(?:^|; )" + KEY + "=([^;]+)"));
+      if (m) id = m[1];
+    }
+
+    if (!id) {
+      id =
+        typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : Array.from(crypto.getRandomValues(new Uint8Array(16)))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+    }
+
+    try { localStorage.setItem(KEY, id); } catch {}
+    document.cookie = `${KEY}=${id}; max-age=63072000; path=/; SameSite=Lax`;
+
+    return id;
   }
 
   return (

@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import { Users, Search, Ban, CheckCircle, Key, Loader2, X, Smartphone, Copy, RefreshCw, Trash2 } from "lucide-react";
+import { Users, Search, Ban, CheckCircle, Key, Loader2, X, Smartphone, Copy, RefreshCw, Trash2, UserX } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import toast from "react-hot-toast";
 
@@ -20,7 +20,7 @@ export default function AdminUsersPage() {
   const [sessions,setSessions]=useState<any[]>([]);
   const [gKey,setGKey]=useState(genKey());
   const [kNote,setKNote]=useState("");
-  const [kMax,setKMax]=useState(1);
+  const [kMax,setKMax]=useState(5);
   const [kExpiry,setKExpiry]=useState("");
   const [savingKey,setSavingKey]=useState(false);
   const supabase=createClient();
@@ -62,6 +62,23 @@ async function clearTestData(u:any){
       toast.success("Test ma'lumotlari tozalandi");
     } catch(e:any){toast.error(e.message??"Xatolik");}
   }
+    async function deleteUser(u:any){
+    if(u.role==="admin"){toast.error("Adminni o'chirib bo'lmaydi");return;}
+    if(!confirm(`${u.full_name} (${u.email}) butunlay o'chiriladi: akkaunt, kurslar, natijalar va to'lovlar bilan. Qaytarib bo'lmaydi. Davom etasizmi?`)) return;
+    const t=toast.loading("O'chirilmoqda...");
+    try{
+      const res=await window.fetch("/api/admin/delete-user",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({userId:u.id}),
+      });
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok||!data.ok) throw new Error(data.error??"O'chirishda xato");
+      toast.success("Foydalanuvchi o'chirildi",{id:t});
+      fetch();
+    } catch(e:any){toast.error(e.message??"Xatolik",{id:t});}
+  }
+
   async function saveKey(){
     if(!keyModal) return;
     setSavingKey(true);
@@ -156,7 +173,7 @@ async function clearTestData(u:any){
                   {u.role==="admin" && <span className="badge badge-purple">Admin</span>}
                 </div>
                 <div className="flex items-center gap-1 flex-shrink-0">
-                  <button onClick={()=>{setKeyModal(u);setGKey(genKey());setKNote(`${u.full_name} uchun`);setKMax(1);setKExpiry("");}}
+                  <button onClick={()=>{setKeyModal(u);setGKey(genKey());setKNote(`${u.full_name} uchun`);setKMax(5);setKExpiry("");}}
                     title="Kalit yaratish" className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--bg-tertiary)] transition-colors" style={{color:"#a855f7"}}>
                     <Key size={15}/>
                   </button>
@@ -174,6 +191,8 @@ async function clearTestData(u:any){
                     className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-orange-50 transition-colors" style={{color:"#f59e0b"}}>
                     <Trash2 size={15}/>
                   </button>
+                  {u.role!=="admin" && ( ...yangi tugma... )}
+                </div>
                 </div>
               </div>
             ))}
@@ -208,7 +227,7 @@ async function clearTestData(u:any){
                 <div>
                   <label className="block text-sm font-semibold mb-1.5" style={{color:"var(--text-primary)"}}>Max qurilma</label>
                   <select className="input" value={kMax} onChange={e=>setKMax(Number(e.target.value))}>
-                    <option value={1}>1 qurilma</option><option value={2}>2 qurilma</option><option value={3}>3 qurilma</option>
+                    <option value={1}>1 qurilma</option><option value={2}>2 qurilma</option><option value={3}>3 qurilma</option><option value={5}>5 qurilma</option><option value={10}>10 qurilma</option>
                   </select>
                 </div>
                 <div>
