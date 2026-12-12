@@ -41,7 +41,7 @@ export default function AdminUsersPage() {
     return ms&&mf;
   });
 
-async function toggleBlock(u:any){
+  async function toggleBlock(u:any){
     await supabase.from("profiles").update({is_blocked:!u.is_blocked}).eq("id",u.id);
     if(!u.is_blocked){
       await supabase.from("user_blocks").upsert({user_id:u.id,reason:"Admin tomonidan bloklandi",auto_blocked:false},{onConflict:"user_id"});
@@ -53,7 +53,8 @@ async function toggleBlock(u:any){
     toast.success(u.is_blocked?"Blok ochildi":"Bloklandi");
     fetch();
   }
-async function clearTestData(u:any){
+
+  async function clearTestData(u:any){
     if(!confirm(`${u.full_name} uchun barcha to'lov va simulyator tarixini o'chirasizmi? Bu qaytarib bo'lmaydi.`)) return;
     try{
       const res=await window.fetch("/api/admin/clear-test-data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userId:u.id})});
@@ -62,7 +63,8 @@ async function clearTestData(u:any){
       toast.success("Test ma'lumotlari tozalandi");
     } catch(e:any){toast.error(e.message??"Xatolik");}
   }
-    async function deleteUser(u:any){
+
+  async function deleteUser(u:any){
     if(u.role==="admin"){toast.error("Adminni o'chirib bo'lmaydi");return;}
     if(!confirm(`${u.full_name} (${u.email}) butunlay o'chiriladi: akkaunt, kurslar, natijalar va to'lovlar bilan. Qaytarib bo'lmaydi. Davom etasizmi?`)) return;
     const t=toast.loading("O'chirilmoqda...");
@@ -191,8 +193,12 @@ async function clearTestData(u:any){
                     className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-orange-50 transition-colors" style={{color:"#f59e0b"}}>
                     <Trash2 size={15}/>
                   </button>
-                  {u.role!=="admin" && ( ...yangi tugma... )}
-                </div>
+                  {u.role!=="admin" && (
+                    <button onClick={()=>deleteUser(u)} title="Foydalanuvchini butunlay o'chirish"
+                      className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-red-50 transition-colors text-red-600">
+                      <UserX size={15}/>
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
