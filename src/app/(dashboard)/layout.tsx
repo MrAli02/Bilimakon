@@ -15,11 +15,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!profile.access_key_id) redirect("/activate");
 
   return (
-    <div className="flex min-h-screen" style={{ background: "var(--bg)" }}>
+    <div className="flex min-h-screen" style={{ background: "var(--bg-secondary)" }}>
       <DashboardSidebar profile={profile} />
-      <div className="flex-1 flex flex-col min-w-0 lg:ml-60">
+      <div className="flex-1 flex flex-col min-w-0 lg:ml-64">
         <DashboardHeader profile={profile} />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
           {children}
         </main>
       </div>
