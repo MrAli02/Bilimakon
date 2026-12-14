@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Save, Loader2, Settings, DollarSign, ToggleLeft, ToggleRight } from "lucide-react";
+import { Save, Loader2, Settings, DollarSign, ToggleLeft, ToggleRight, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import toast from "react-hot-toast";
 
@@ -15,7 +15,17 @@ const DEFAULT: Record<string, string> = {
   simulator_passing_score: "70",
   platform_name: "BilimMakon",
   telegram_support_username: "",
+  season_effect: "auto",
 };
+
+const SEASON_OPTIONS = [
+  { value: "auto", label: "Avtomatik", desc: "Oyga qarab o'zgaradi" },
+  { value: "winter", label: "Qish", desc: "Qor parchalari" },
+  { value: "spring", label: "Bahor", desc: "O'rik guli, lola, nargiz" },
+  { value: "summer", label: "Yoz", desc: "Kungaboqar, atirgul" },
+  { value: "autumn", label: "Kuz", desc: "Zarg'aldoq barglar" },
+  { value: "off", label: "O'chirilgan", desc: "Effektsiz" },
+];
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<Record<string, string>>(DEFAULT);
@@ -70,6 +80,41 @@ export default function AdminSettingsPage() {
       </div>
 
       <div className="space-y-5">
+        {/* Fasl effekti */}
+        <div className="card p-6">
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(236,72,153,0.1)" }}>
+              <Sparkles size={20} style={{ color: "#ec4899" }} />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>Fasl effekti</h2>
+              <p className="text-xs" style={{ color: "var(--text-tertiary)" }}>
+                Saytda tushib turadigan gul, barg yoki qor. Saqlangandan keyin saytga qayta kirganda o&apos;zgaradi
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {SEASON_OPTIONS.map(o => {
+              const active = settings.season_effect === o.value;
+              return (
+                <button
+                  key={o.value}
+                  type="button"
+                  onClick={() => set("season_effect", o.value)}
+                  className="text-left rounded-2xl px-4 py-3 transition-all duration-200 active:scale-95"
+                  style={{
+                    border: `2px solid ${active ? "#a855f7" : "var(--border)"}`,
+                    background: active ? "rgba(168,85,247,0.1)" : "transparent",
+                  }}
+                >
+                  <div className="font-semibold text-sm" style={{ color: "var(--text-primary)" }}>{o.label}</div>
+                  <div className="text-xs mt-0.5" style={{ color: "var(--text-tertiary)" }}>{o.desc}</div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Simulator */}
         <div className="card p-6">
           <div className="flex items-center gap-3 mb-5">

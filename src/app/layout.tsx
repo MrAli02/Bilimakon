@@ -1,3 +1,4 @@
+import SeasonEffectAuto from "@/components/season-effect-auto";
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, DM_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             style: { borderRadius: "12px", background: "var(--toast-bg)", color: "var(--toast-color)", border: "1px solid var(--toast-border)", fontSize: "14px", fontWeight: "500" },
           }} />
         </ThemeProvider>
+      <SeasonEffectAuto />
       </body>
     </html>
   );

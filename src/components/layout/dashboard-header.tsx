@@ -15,7 +15,7 @@ export default function DashboardHeader({ profile }: { profile: Profile | null }
         <button className="w-9 h-9 rounded-xl flex items-center justify-center transition-colors hover:bg-[var(--bg-secondary)] relative"
           style={{ color: "var(--text-secondary)" }}>
           <Bell size={18} />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style={{ background: "#a855f7" }} />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style={{ background: "#2563eb" }} />
         </button>
         <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           className="w-9 h-9 rounded-xl flex items-center justify-center transition-colors hover:bg-[var(--bg-secondary)]"
@@ -24,7 +24,7 @@ export default function DashboardHeader({ profile }: { profile: Profile | null }
         </button>
         <Link href="/profile">
           <div className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm text-white cursor-pointer"
-            style={{ background: "linear-gradient(135deg,#a855f7,#ec4899)" }}>
+            style={{ background: "linear-gradient(135deg,#38bdf8,#2563eb)" }}>
             {profile?.full_name?.[0] ?? "U"}
           </div>
         </Link>
