@@ -1,10 +1,10 @@
 -- ============================================
--- BILIMMAKON — SAMPLE TEST DATA
+-- InfoMakon — SAMPLE TEST DATA
 -- Bu faylni Supabase SQL Editor da ishga tushiring
 -- (schema.sql dan KEYIN)
 -- ============================================
 
--- NOTE: Admin user qo'shish uchun avval bilimmakon.vercel.app da
+-- NOTE: Admin user qo'shish uchun avval InfoMakon.vercel.app da
 -- ro'yxatdan o'ting, keyin bu query ni ishlatib admin qiling:
 -- UPDATE profiles SET role = 'admin' WHERE email = 'sizning@email.com';
 

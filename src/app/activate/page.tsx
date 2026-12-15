@@ -13,7 +13,7 @@ export default function ActivatePage() {
   const [loading, setLoading] = useState(false);
   const [checking, setChecking] = useState(true);
   const [userEmail, setUserEmail] = useState("");
-  const ADMIN_TG = process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "bilimmakon_admin";
+  const ADMIN_TG = process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "InfoMakon_admin";
 
   useEffect(() => {
     async function check() {
@@ -141,7 +141,7 @@ export default function ActivatePage() {
             style={{ background: "linear-gradient(135deg, #a855f7, #7c3aed)" }}>
             <BookOpen size={28} className="text-white" />
           </div>
-          <h1 className="text-2xl font-bold" style={{ color: "#1a1a2e" }}>BilimMakon</h1>
+          <h1 className="text-2xl font-bold" style={{ color: "#1a1a2e" }}>InfoMakon</h1>
         </div>
 
         <div className="rounded-2xl p-8 shadow-xl"

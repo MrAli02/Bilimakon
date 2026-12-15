@@ -1,5 +1,5 @@
 -- ============================================
--- BILIMMAKON — SCHEMA V2
+-- InfoMakon — SCHEMA V2
 -- Bu faylni schema.sql dan KEYIN ishga tushiring
 -- ============================================
 

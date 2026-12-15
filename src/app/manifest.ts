@@ -2,8 +2,8 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "BilimMakon",
-    short_name: "BilimMakon",
+    name: "InfoMakon",
+    short_name: "InfoMakon",
     description: "O'zbekiston o'qituvchilari uchun attestatsiya platformasi",
     start_url: "/",
     display: "standalone",

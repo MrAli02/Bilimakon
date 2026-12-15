@@ -371,18 +371,18 @@ const SEASONS = {
       snow([[8, 5], [15, 8], [22, 4]])
     ],
   },
-  spring: {
+    spring: {
     speed: 0.75,
-    size: [7, 10],
+    size: [6, 8],
     make: () => [
-      blossom("#fff1f7", "#f472b6"),
+      apricot("#ffffff", "#f9a8d4"),
     ],
   },
   summer: {
     speed: 0.6,
-    size: [7, 10],
+    size: [6, 8],
     make: () => [
-      chamomile(),
+      sunflower(),
     ],
   },
   autumn: {

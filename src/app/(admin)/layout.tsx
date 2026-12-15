@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import AdminSidebar from "@/components/admin/admin-sidebar";
 import DashboardHeader from "@/components/layout/dashboard-header";
 
-export const metadata = { title: "Admin Panel — BilimMakon" };
+export const metadata = { title: "Admin Panel — InfoMakon" };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();

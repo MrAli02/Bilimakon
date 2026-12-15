@@ -13,7 +13,7 @@ const DEFAULT: Record<string, string> = {
   simulator_questions_count: "50",
   simulator_duration_minutes: "90",
   simulator_passing_score: "70",
-  platform_name: "BilimMakon",
+  platform_name: "InfoMakon",
   telegram_support_username: "",
   season_effect: "auto",
 };
@@ -21,8 +21,8 @@ const DEFAULT: Record<string, string> = {
 const SEASON_OPTIONS = [
   { value: "auto", label: "Avtomatik", desc: "Oyga qarab o'zgaradi" },
   { value: "winter", label: "Qish", desc: "Qor parchalari" },
-  { value: "spring", label: "Bahor", desc: "O'rik guli, lola, nargiz" },
-  { value: "summer", label: "Yoz", desc: "Kungaboqar, atirgul" },
+    { value: "spring", label: "Bahor", desc: "O'rik guli" },
+  { value: "summer", label: "Yoz", desc: "Kungaboqar" },
   { value: "autumn", label: "Kuz", desc: "Zarg'aldoq barglar" },
   { value: "off", label: "O'chirilgan", desc: "Effektsiz" },
 ];
@@ -53,6 +53,7 @@ export default function AdminSettingsPage() {
       const { error } = await supabase.from("settings").upsert(upserts, { onConflict: "key" });
       if (error) throw error;
       toast.success("Sozlamalar saqlandi!");
+      window.dispatchEvent(new Event("season-changed"));
     } catch (e: any) { toast.error(e.message ?? "Xatolik"); }
     finally { setSaving(false); }
   }
@@ -181,7 +182,7 @@ export default function AdminSettingsPage() {
               </label>
               <input className="input" value={settings.telegram_support_username}
                 onChange={e => set("telegram_support_username", e.target.value)}
-                placeholder="bilimmakon_support" />
+                placeholder="InfoMakon_support" />
             </div>
           </div>
         </div>

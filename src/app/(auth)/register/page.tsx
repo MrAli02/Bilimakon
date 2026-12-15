@@ -46,8 +46,8 @@ export default function RegisterPage() {
     finally { setLoading(false); }
   }
 
-  const ADMIN_TG = process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "bilimmakon_admin";
-  const tgLink = `https://t.me/${ADMIN_TG}?text=${encodeURIComponent(`Assalomu alaykum! BilimMakonga ro'yxatdan o'tdim.\nEmail: ${savedEmail}\nKirish kalitini bera olasizmi?`)}`;
+  const ADMIN_TG = process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "InfoMakon_admin";
+  const tgLink = `https://t.me/${ADMIN_TG}?text=${encodeURIComponent(`Assalomu alaykum! InfoMakonga ro'yxatdan o'tdim.\nEmail: ${savedEmail}\nKirish kalitini bera olasizmi?`)}`;
 
   if (step === "done") return (
     <div>

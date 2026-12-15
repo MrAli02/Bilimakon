@@ -200,7 +200,7 @@ export default function AdminLoginPage() {
                     border: "1.5px solid rgba(168,85,247,0.25)",
                     color: "white",
                   }}
-                  placeholder="admin@bilimmakon.uz"
+                  placeholder="admin@InfoMakon.uz"
                   autoComplete="email"
                 />
               </div>

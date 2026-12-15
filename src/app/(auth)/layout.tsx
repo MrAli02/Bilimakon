@@ -13,7 +13,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               <BookOpen size={18} className="text-white" />
             </div>
             <div>
-              <span className="font-bold text-lg block" style={{ color: "var(--text-primary)" }}>BilimMakon</span>
+              <span className="font-bold text-lg block" style={{ color: "var(--text-primary)" }}>InfoMakon</span>
               <span className="text-xs font-semibold" style={{ color: "#a855f7" }}>Milliy Akademiya</span>
             </div>
           </Link>
@@ -33,7 +33,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
           <h2 className="text-4xl font-extrabold mb-4">O&apos;rganish — eng yaxshi investitsiya</h2>
           <p className="text-purple-100 text-lg leading-relaxed mb-10">
-            BilimMakon bilan attestatsiyaga professional darajada tayyorlaning.
+            InfoMakon bilan attestatsiyaga professional darajada tayyorlaning.
           </p>
           <div className="grid grid-cols-3 gap-4">
             {[

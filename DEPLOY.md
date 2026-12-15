@@ -1,4 +1,4 @@
-# 🚀 BilimMakon — Internetga Chiqarish Qo'llanmasi
+# 🚀 InfoMakon — Internetga Chiqarish Qo'llanmasi
 
 Bu qo'llanma orqali platformangizni **15-20 daqiqada**, xatosiz internetga chiqarasiz.
 
@@ -17,7 +17,7 @@ Boshlashdan oldin quyidagilarga ega bo'ling:
 
 1. https://supabase.com → **Start your project** → GitHub bilan kiring
 2. **New Project** tugmasini bosing:
-   - **Name:** `bilimmakon`
+   - **Name:** `InfoMakon`
    - **Database Password:** kuchli parol yarating va **saqlab qo'ying** (keyinroq kerak emas, lekin yo'qotmang)
    - **Region:** `Frankfurt (eu-central-1)` — O'zbekistonga eng yaqin
 3. **Create new project** — 2 daqiqa kutasiz (loyiha tayyorlanmoqda)
@@ -50,8 +50,8 @@ Chap menyudan **Settings** (⚙️) → **API** bo'limiga o'ting, quyidagilarni 
 
 1. Telegram'da **@BotFather** ni toping va yozing
 2. `/newbot` buyrug'ini yuboring
-3. Bot nomi: `BilimMakon Bot` (yoki xohlagan nom)
-4. Bot username: `bilimmakon_uz_bot` (noyob bo'lishi kerak, `_bot` bilan tugashi shart)
+3. Bot nomi: `InfoMakon Bot` (yoki xohlagan nom)
+4. Bot username: `InfoMakon_uz_bot` (noyob bo'lishi kerak, `_bot` bilan tugashi shart)
 5. BotFather sizga **Token** beradi (masalan: `123456789:ABCdefGHIjklmNOPqrs`) — buni saqlang: `TELEGRAM_BOT_TOKEN`
 
 ### O'z Telegram Chat ID'ingizni olish:
@@ -68,7 +68,7 @@ Chap menyudan **Settings** (⚙️) → **API** bo'limiga o'ting, quyidagilarni 
 
 1. https://console.anthropic.com → Sign up / Login
 2. **API Keys** → **Create Key**
-3. Nomlang (masalan `bilimmakon-prod`) → **Create Key**
+3. Nomlang (masalan `InfoMakon-prod`) → **Create Key**
 4. Ko'rsatilgan kalitni nusxalang (faqat bir marta ko'rsatiladi!) — bu: `ANTHROPIC_API_KEY`
 
 > 💰 Billing bo'limida balans to'ldirishni unutmang, aks holda AI Mentor ishlamaydi.
@@ -78,19 +78,19 @@ Chap menyudan **Settings** (⚙️) → **API** bo'limiga o'ting, quyidagilarni 
 ## 4-QADAM: GITHUB'GA YUKLASH — 3 daqiqa
 
 1. https://github.com → **New repository**
-   - Nomi: `bilimmakon`
+   - Nomi: `InfoMakon`
    - **Private** ✅ (tavsiya etiladi — kodlaringiz maxfiy qoladi)
    - **Create repository**
 
 2. ZIP faylni kompyuteringizga yuklab oching, keyin terminal/kommand-line orqali:
 
 ```bash
-cd bilimmakon
+cd InfoMakon
 git init
 git add .
-git commit -m "BilimMakon production release"
+git commit -m "InfoMakon production release"
 git branch -M main
-git remote add origin https://github.com/SIZNING_USERNAME/bilimmakon.git
+git remote add origin https://github.com/SIZNING_USERNAME/InfoMakon.git
 git push -u origin main
 ```
 
@@ -102,7 +102,7 @@ git push -u origin main
 
 1. https://vercel.com → **Sign up** → GitHub bilan kiring
 2. **Add New** → **Project**
-3. GitHub repolaringiz ro'yxatidan `bilimmakon` ni toping → **Import**
+3. GitHub repolaringiz ro'yxatidan `InfoMakon` ni toping → **Import**
 
 4. **Environment Variables** bo'limini oching (Deploy tugmasidan OLDIN!) va quyidagi **10 ta** o'zgaruvchini birma-bir qo'shing:
 
@@ -114,14 +114,14 @@ git push -u origin main
 | `ANTHROPIC_API_KEY` | `sk-ant-...` | 3-qadam |
 | `TELEGRAM_BOT_TOKEN` | `123456789:ABC...` | 2-qadam |
 | `TELEGRAM_ADMIN_CHAT_ID` | `987654321` | 2-qadam |
-| `TELEGRAM_WEBHOOK_SECRET` | `bilimmakon_secret_2024` (o'zingiz o'ylab toping) | — |
-| `NEXT_PUBLIC_APP_URL` | `https://bilimmakon.vercel.app` (keyinroq to'g'rilanadi) | — |
+| `TELEGRAM_WEBHOOK_SECRET` | `InfoMakon_secret_2024` (o'zingiz o'ylab toping) | — |
+| `NEXT_PUBLIC_APP_URL` | `https://InfoMakon.vercel.app` (keyinroq to'g'rilanadi) | — |
 | `NEXT_PUBLIC_ADMIN_TELEGRAM` | `john_smith` (sizning Telegram usernameingiz, @siz) | 2-qadam |
 | `ADMIN_SECRET_KEY` | `MyStr0ngSecret!2024` (o'zingiz o'ylab toping, kuchli bo'lsin) | — |
 
 5. **Deploy** tugmasini bosing → 2-3 daqiqa kutasiz
 
-6. Deploy tugagach, Vercel sizga haqiqiy URL beradi (masalan `bilimmakon-xyz123.vercel.app`). Bu URL'ni nusxalab:
+6. Deploy tugagach, Vercel sizga haqiqiy URL beradi (masalan `InfoMakon-xyz123.vercel.app`). Bu URL'ni nusxalab:
    - Vercel → Settings → Environment Variables → `NEXT_PUBLIC_APP_URL` ni **shu haqiqiy URL** bilan yangilang
    - **Deployments** → so'nggi deploy yonidagi **⋯** → **Redeploy** (o'zgarishlar kuchga kirishi uchun)
 
@@ -132,7 +132,7 @@ git push -u origin main
 Brauzer manzil qatoriga (TOKEN va URL'ni o'zingiznikiga almashtirib) kiriting:
 
 ```
-https://api.telegram.org/botTOKEN_BU_YERGA/setWebhook?url=https://SIZNING-URL.vercel.app/api/webhook/telegram&secret_token=bilimmakon_secret_2024
+https://api.telegram.org/botTOKEN_BU_YERGA/setWebhook?url=https://SIZNING-URL.vercel.app/api/webhook/telegram&secret_token=InfoMakon_secret_2024
 ```
 
 Muvaffaqiyatli bo'lsa, quyidagicha javob ko'rasiz:

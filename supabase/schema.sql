@@ -1,5 +1,5 @@
 -- ============================================
--- BILIMMAKON — SUPABASE SQL SCHEMA
+-- InfoMakon — SUPABASE SQL SCHEMA
 -- Supabase Dashboard > SQL Editor ga paste qiling
 -- ============================================
 
@@ -59,8 +59,8 @@ INSERT INTO settings (key, value) VALUES
   ('simulator_questions_count', '50'),
   ('simulator_duration_minutes', '90'),
   ('simulator_passing_score', '70'),
-  ('platform_name', 'BilimMakon'),
-  ('telegram_support_username', '@bilimmakon_support')
+  ('platform_name', 'InfoMakon'),
+  ('telegram_support_username', '@InfoMakon_support')
 ON CONFLICT (key) DO NOTHING;
 
 -- ============================================

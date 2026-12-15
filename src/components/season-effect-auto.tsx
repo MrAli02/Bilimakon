@@ -25,7 +25,11 @@ export default function SeasonEffectAuto() {
       }
     }
     load();
-    return () => { cancelled = true; };
+    window.addEventListener("season-changed", load);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("season-changed", load);
+    };
   }, []);
 
   if (season === null) return null;

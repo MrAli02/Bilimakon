@@ -20,7 +20,7 @@ export default function SimulatorGate({ activeAttempt, price, hasConfirmedPaymen
   const [paymentId, setPaymentId] = useState("");
   const [loading, setLoading] = useState(false);
   const [starting, setStarting] = useState(false);
-  const ADMIN_TG = process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "bilimmakon_admin";
+  const ADMIN_TG = process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "InfoMakon_admin";
   const supabase = createClient();
 
   async function createPayment() {

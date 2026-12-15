@@ -49,7 +49,7 @@ export default function AIMentorPage() {
     loadUsage();
     setMessages([{
       role: "assistant",
-      content: "Assalomu alaykum! Men BilimMakon AI Mentori.\n\nFaqat **Informatika** fani bo'yicha yordam beraman:\n• Algoritmlar va dasturlash\n• Python, JavaScript, HTML, CSS\n• SQL va ma'lumotlar bazasi\n• Kompyuter savodxonligi\n• Attestatsiya mavzulari\n\nSavolingizni yozing! 👇",
+      content: "Assalomu alaykum! Men InfoMakon AI Mentori.\n\nFaqat **Informatika** fani bo'yicha yordam beraman:\n• Algoritmlar va dasturlash\n• Python, JavaScript, HTML, CSS\n• SQL va ma'lumotlar bazasi\n• Kompyuter savodxonligi\n• Attestatsiya mavzulari\n\nSavolingizni yozing! 👇",
       time: now(),
     }]);
   }, [loadUsage]);

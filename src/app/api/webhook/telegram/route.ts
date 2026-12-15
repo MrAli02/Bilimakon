@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     // /start
     if (text === "/start") {
       await sendTelegramMessage(chatId,
-        `👋 <b>BilimMakon botiga xush kelibsiz!</b>\n\n📚 Bu bot orqali:\n• To'lov tasdiqlash\n• Kirish kaliti olish\n\n🌐 Platforma: <a href="${process.env.NEXT_PUBLIC_APP_URL}">${process.env.NEXT_PUBLIC_APP_URL}</a>`
+        `👋 <b>InfoMakon botiga xush kelibsiz!</b>\n\n📚 Bu bot orqali:\n• To'lov tasdiqlash\n• Kirish kaliti olish\n\n🌐 Platforma: <a href="${process.env.NEXT_PUBLIC_APP_URL}">${process.env.NEXT_PUBLIC_APP_URL}</a>`
       );
       return NextResponse.json({ ok: true });
     }
@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
     // /help
     if (text === "/help") {
       await sendTelegramMessage(chatId,
-        `🆘 <b>BilimMakon Bot Yordam</b>\n\n/confirm_payment [ID] — To'lovni tasdiqlash\n\nSavollar uchun: @${process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "bilimmakon_admin"}`
+        `🆘 <b>InfoMakon Bot Yordam</b>\n\n/confirm_payment [ID] — To'lovni tasdiqlash\n\nSavollar uchun: @${process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "InfoMakon_admin"}`
       );
     }
 

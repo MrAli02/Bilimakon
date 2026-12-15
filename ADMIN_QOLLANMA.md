@@ -1,10 +1,10 @@
-# 🛡️ BilimMakon — Admin Qo'llanmasi
+# 🛡️ InfoMakon — Admin Qo'llanmasi
 
 ## 1-QADAM: DEPLOY QILISH
 
 ### Supabase sozlash (5 daqiqa)
 1. https://supabase.com → Sign Up → New Project
-   - Nom: `bilimmakon`
+   - Nom: `InfoMakon`
    - Parol: kuchli parol yozing (eslab qoling)
    - Region: `Frankfurt (eu-central-1)`
 
@@ -28,23 +28,23 @@
 
 ### GitHub (3 daqiqa)
 1. https://github.com → Sign in → New repository
-   - Nom: `bilimmakon`
+   - Nom: `InfoMakon`
    - Private ✅ → Create
 
 2. ZIP ni oching, papkani terminalda:
    ```bash
-   cd bilimmakon
+   cd InfoMakon
    git init
    git add .
-   git commit -m "BilimMakon v1"
-   git remote add origin https://github.com/SIZNING_USERNAME/bilimmakon.git
+   git commit -m "InfoMakon v1"
+   git remote add origin https://github.com/SIZNING_USERNAME/InfoMakon.git
    git push -u origin main
    ```
 
 ---
 
 ### Vercel deploy (3 daqiqa)
-1. https://vercel.com → New Project → GitHub → `bilimmakon` ni import
+1. https://vercel.com → New Project → GitHub → `InfoMakon` ni import
 
 2. **Environment Variables** bo'limiga bosing, quyidagilarni bittama-bitta qo'shing:
 
@@ -56,8 +56,8 @@
 | `ANTHROPIC_API_KEY` | https://console.anthropic.com dan oling |
 | `TELEGRAM_BOT_TOKEN` | @BotFather dan oling |
 | `TELEGRAM_ADMIN_CHAT_ID` | @userinfobot dan oling |
-| `TELEGRAM_WEBHOOK_SECRET` | `bilimmakon2024secret` (o'zingiz yozing) |
-| `NEXT_PUBLIC_APP_URL` | `https://bilimmakon.vercel.app` (deploy bo'lgach URL) |
+| `TELEGRAM_WEBHOOK_SECRET` | `InfoMakon2024secret` (o'zingiz yozing) |
+| `NEXT_PUBLIC_APP_URL` | `https://InfoMakon.vercel.app` (deploy bo'lgach URL) |
 | `NEXT_PUBLIC_ADMIN_TELEGRAM` | Sizning Telegram username (@ belgisisiz) |
 | `ADMIN_SECRET_KEY` | Kuchli kalit: `Admin@Bilim2024!` (eslab qoling!) |
 
@@ -67,18 +67,18 @@
 
 ## 2-QADAM: ADMIN HISOBINI YARATISH
 
-1. Vercel URL ingizga o'ting (masalan `https://bilimmakon.vercel.app`)
+1. Vercel URL ingizga o'ting (masalan `https://InfoMakon.vercel.app`)
 2. `/register` sahifasiga o'ting
 3. **O'zingiz uchun hisob yarating**:
    - To'liq ism: Admin Adminov
-   - Email: `admin@bilimmakon.uz` (yoki istalgan email)
+   - Email: `admin@InfoMakon.uz` (yoki istalgan email)
    - Parol: Kuchli parol
 
 4. Supabase ga qayting → **SQL Editor** → **New query**:
    ```sql
    UPDATE profiles 
    SET role = 'admin', is_blocked = false 
-   WHERE email = 'admin@bilimmakon.uz';
+   WHERE email = 'admin@InfoMakon.uz';
    ```
    **Run** bosing → ✅ Siz endi admin!
 
@@ -87,7 +87,7 @@
 ## 3-QADAM: ADMIN PANELGA KIRISH
 
 1. Brauzerda: `https://sizning-url.vercel.app/admin-login`
-2. Email: `admin@bilimmakon.uz`
+2. Email: `admin@InfoMakon.uz`
 3. Parol: ro'yxatda kiritgan parol
 4. **"+ Maxfiy kalit"** tugmasini bosing → `Admin@Bilim2024!` kiriting
 5. **"Admin sifatida kirish"** → ✅ Admin panelga tushdingiz!
@@ -178,11 +178,11 @@
 ## TELEGRAM BOT SOZLASH
 
 1. Telegramda **@BotFather** ga yozing
-2. `/newbot` → nom: `BilimMakon Bot` → username: `bilimmakon_uz_bot`
+2. `/newbot` → nom: `InfoMakon Bot` → username: `InfoMakon_uz_bot`
 3. Token nusxalab → `TELEGRAM_BOT_TOKEN` ga kiriting
 4. Webhook qo'shish (deploy bo'lgach):
    ```
-   https://api.telegram.org/bot{TOKEN}/setWebhook?url=https://sizning-url.vercel.app/api/webhook/telegram&secret_token=bilimmakon2024secret
+   https://api.telegram.org/bot{TOKEN}/setWebhook?url=https://sizning-url.vercel.app/api/webhook/telegram&secret_token=InfoMakon2024secret
    ```
 
 ---
@@ -193,7 +193,7 @@
 
 **Admin panelga kirib bo'lmayapti** → SQL da role='admin' ekanligini tekshiring:
 ```sql
-SELECT email, role FROM profiles WHERE email = 'admin@bilimmakon.uz';
+SELECT email, role FROM profiles WHERE email = 'admin@InfoMakon.uz';
 ```
 
 **Kalit ishlamayapti** → access_keys jadvalida is_active=true ekanligini tekshiring:
