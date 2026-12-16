@@ -17,8 +17,9 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: { default: "InfoMakon — O'qituvchilar uchun attestatsiya va IT ta'lim platformasi", template: "%s | InfoMakon" },
   description: "O'zbekiston o'qituvchilari uchun attestatsiyaga tayyorlanish va IT ta'lim platformasi.",
+  applicationName: "InfoMakon",
   keywords: ["attestatsiya", "o'qituvchi", "informatika", "sun'iy intellekt", "InfoMakon"],
-  openGraph: { type: "website", locale: "uz_UZ", url: "https://InfoMakon.uz", siteName: "InfoMakon" },
+  openGraph: { type: "website", locale: "uz_UZ", siteName: "InfoMakon" },
   robots: { index: true, follow: true },
 };
 
