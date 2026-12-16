@@ -427,7 +427,8 @@ export default function SeasonEffect({ season = "auto" }: { season?: Season }) {
     resize();
     window.addEventListener("resize", resize);
 
-    const count = window.innerWidth < 640 ? 20 : 42;
+    const isMobile = window.innerWidth < 768;
+const count = isMobile ? 10 : 42;
     const parts = Array.from({ length: count }, (_, i) => {
       const z = Math.random();
       const s = sprites[i % sprites.length];
@@ -462,7 +463,7 @@ export default function SeasonEffect({ season = "auto" }: { season?: Season }) {
         }
 
         ctx.save();
-        ctx.globalAlpha = 0.6 + p.z * 0.4;
+        ctx.globalAlpha = isMobile ? 0.3 + p.z * 0.3 : 0.6 + p.z * 0.4;
         ctx.translate(p.x, p.y);
         ctx.rotate(p.s.sway ? Math.sin(p.a * 2) * 0.35 : p.rot);
         if (p.s.flip) ctx.scale(Math.max(0.2, Math.abs(Math.cos(p.a * 2))), 1);
@@ -479,5 +480,5 @@ export default function SeasonEffect({ season = "auto" }: { season?: Season }) {
     };
   }, [season]);
 
-  return <canvas ref={ref} aria-hidden className="fixed inset-0 h-full w-full pointer-events-none z-[60]" />;
+  return <canvas ref={ref} aria-hidden className="fixed inset-0 h-full w-full pointer-events-none z-[40] md:z-[60]" />;
 }

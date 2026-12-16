@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans, DM_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
+import "./mobile.css";
 
 const head = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-head", display: "swap", weight: ["600", "700", "800"] });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
