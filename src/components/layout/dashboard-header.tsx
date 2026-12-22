@@ -8,7 +8,15 @@ import type { Profile } from "@/types";
 export default function DashboardHeader({ profile }: { profile: Profile | null }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+useEffect(() => {
+  setMounted(true);
+  try {
+    // Telefonda tema hali tanlanmagan bo'lsa, yorug' rejimni yoqamiz
+    if (window.innerWidth < 1024 && !localStorage.getItem("theme")) {
+      setTheme("light");
+    }
+  } catch {}
+}, [setTheme]);
 
   return (
     <>
