@@ -136,7 +136,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ c
                             {isDone ? <CheckCircle size={14} className="text-green-600" /> : <Play size={13} style={{ color: "#a855f7" }} />}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium truncate" style={{ color: "var(--text-primary)" }}>
+                            <p className="text-sm font-medium break-words lg:truncate" style={{ color: "var(--text-primary)" }}>
                               {mIdx + 1}.{lIdx + 1}. {lesson.title}
                             </p>
                             {lesson.duration_seconds && (
