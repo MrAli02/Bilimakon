@@ -1,10 +1,19 @@
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
-import { Check, Clock, X, CreditCard, TrendingUp } from "lucide-react";
+import { Check, Clock, X, CreditCard, TrendingUp, Trash2 } from "lucide-react";
+
+async function requireAdmin() {
+  "use server";
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user?.id ?? "").single();
+  if (profile?.role !== "admin") throw new Error("Ruxsat yo'q");
+}
 
 async function confirmPayment(formData: FormData) {
   "use server";
+  await requireAdmin();
   const paymentId = formData.get("paymentId") as string;
   const supabase = await createAdminClient();
   await supabase.from("payments").update({ status: "confirmed", confirmed_at: new Date().toISOString() }).eq("id", paymentId);
@@ -13,9 +22,21 @@ async function confirmPayment(formData: FormData) {
 
 async function rejectPayment(formData: FormData) {
   "use server";
+  await requireAdmin();
   const paymentId = formData.get("paymentId") as string;
   const supabase = await createAdminClient();
   await supabase.from("payments").update({ status: "failed" }).eq("id", paymentId);
+  revalidatePath("/admin/payments");
+}
+
+async function deletePayment(formData: FormData) {
+  "use server";
+  await requireAdmin();
+  const paymentId = formData.get("paymentId") as string;
+  const supabase = await createAdminClient();
+  await supabase.from("simulator_attempts").delete().eq("payment_id", paymentId);
+  const { error } = await supabase.from("payments").delete().eq("id", paymentId);
+  if (error) throw error;
   revalidatePath("/admin/payments");
 }
 
@@ -115,7 +136,7 @@ export default async function AdminPaymentsPage() {
           <table className="w-full">
             <thead>
               <tr style={{ background: "var(--bg-secondary)" }}>
-                {["Foydalanuvchi","Miqdor","Holat","Sana"].map(h => (
+                {["Foydalanuvchi","Miqdor","Holat","Sana",""].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-xs font-semibold" style={{ color: "var(--text-tertiary)" }}>{h}</th>
                 ))}
               </tr>
@@ -137,6 +158,17 @@ export default async function AdminPaymentsPage() {
                   </td>
                   <td className="px-4 py-3 text-xs" style={{ color: "var(--text-tertiary)" }}>
                     {new Date(p.created_at).toLocaleDateString("uz-UZ")}
+                  </td>
+                                    <td className="px-4 py-3">
+                    {p.status !== "pending" && (
+                      <details>
+                        <summary className="cursor-pointer list-none"><Trash2 size={16} className="text-red-500" /></summary>
+                        <form action={deletePayment}>
+                          <input type="hidden" name="paymentId" value={p.id} />
+                          <button type="submit" className="text-xs font-bold text-red-500 mt-1">Ha, o'chirish</button>
+                        </form>
+                      </details>
+                    )}
                   </td>
                 </tr>
               ))}
