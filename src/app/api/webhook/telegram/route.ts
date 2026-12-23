@@ -24,6 +24,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
+    if (text.startsWith("/confirm_payment")) {
+      await sendTelegramMessage(chatId, "To'lov admin panelda tasdiqlanadi.");
+      return NextResponse.json({ ok: true });
+    }
+
     // /confirm_payment <paymentId>
     if (text.startsWith("/confirm_payment ")) {
       const paymentId = text.split(" ")[1]?.trim();
