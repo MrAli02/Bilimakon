@@ -37,9 +37,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </p>
           <div className="grid grid-cols-3 gap-4">
             {[
-              { v: "500+", l: "O'qituvchi" },
-              { v: "98%", l: "O'tish darajasi" },
-              { v: "24/7", l: "AI Yordam" },
+              { v: "Video", l: "Darslar" },
+              { v: "Test", l: "Har modulda" },
+              { v: "AI", l: "Mentor" },
             ].map(s => (
               <div key={s.l} className="rounded-2xl p-4" style={{ background: "rgba(255,255,255,0.1)" }}>
                 <div className="text-2xl font-bold mb-1">{s.v}</div>
