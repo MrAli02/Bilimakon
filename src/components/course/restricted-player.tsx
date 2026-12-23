@@ -29,6 +29,7 @@ interface YTPlayer {
   unMute(): void;
   seekTo(seconds: number, allowSeekAhead: boolean): void;
   destroy(): void;
+    setPlaybackRate(rate: number): void;
   setPlaybackQuality?(quality: string): void;
   getAvailableQualityLevels?(): string[];
 }
@@ -147,6 +148,7 @@ export default function RestrictedPlayer({
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
+    const [rate, setRate] = useState(1);
   const [duration, setDuration] = useState(0);
   const [current, setCurrent] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -203,6 +205,12 @@ export default function RestrictedPlayer({
       playerRef.current = null;
     };
   }, [videoId]);
+
+    useEffect(() => {
+    if (ready && duration > 0 && maxWatchedRef.current > 0) {
+      onProgress?.(Math.min(1, maxWatchedRef.current / duration), Math.floor(maxWatchedRef.current));
+    }
+  }, [ready, duration]);
 
   // Progress update
   useEffect(() => {
@@ -395,7 +403,11 @@ export default function RestrictedPlayer({
     p.seekTo(clamped, true);
     if (clamped > maxWatchedRef.current) maxWatchedRef.current = clamped;
   }
-
+  function changeRate() {
+    const next = rate === 1 ? 1.5 : rate === 1.5 ? 2 : 1;
+    playerRef.current?.setPlaybackRate(next);
+    setRate(next);
+  }
   function fmt(sec: number) {
     const m = Math.floor(sec / 60);
     const s = Math.floor(sec % 60);
@@ -515,7 +527,7 @@ export default function RestrictedPlayer({
           onClick={(e) => e.stopPropagation()}
         >
           <div
-            className="relative w-full h-1.5 rounded-full mb-2 cursor-pointer"
+            className="relative w-full h-3 rounded-full mb-2 cursor-pointer"
             style={{ background: "rgba(255,255,255,0.25)" }}
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
@@ -531,7 +543,7 @@ export default function RestrictedPlayer({
             <button onClick={togglePlay} className="hover:opacity-80 transition-opacity" aria-label={playing ? "Pauza" : "Ijro etish"}>
               {playing ? <Pause size={20} /> : <Play size={20} />}
             </button>
-            {allowFreeSeek && (
+                        {ready && (
               <>
                 <button
                   onClick={() => seekBy(-10)}
@@ -560,6 +572,7 @@ export default function RestrictedPlayer({
               {fmt(current)} / {fmt(duration)}
             </span>
             <div className="flex-1" />
+                        <button onClick={changeRate} className="text-xs font-bold px-2 py-1">{rate}x</button>
             <button onClick={toggleFullscreen} className="hover:opacity-80 transition-opacity" aria-label={isFullscreen ? "Kichraytirish" : "Kattalashtirish"}>
               {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
             </button>
