@@ -23,7 +23,11 @@ export async function POST(req: NextRequest) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
+    const { data: profile } = await supabase.from("profiles")
+      .select("role, is_blocked, access_key_id").eq("id", user.id).single();
+    if (profile?.is_blocked || (profile?.role !== "admin" && !profile?.access_key_id)) {
+      return NextResponse.json({ error: "Ruxsat yo'q" }, { status: 403 });
+    }
     const { messages } = await req.json() as { messages: ChatMessage[] };
     if (!Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json({ error: "Invalid messages" }, { status: 400 });
