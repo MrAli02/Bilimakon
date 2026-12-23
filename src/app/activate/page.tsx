@@ -54,43 +54,12 @@ export default function ActivatePage() {
       if (!user) { router.push("/login"); return; }
 
       // Find key
-      const { data: keyData, error: keyErr } = await supabase
-        .from("access_keys")
-        .select("*")
-        .eq("key", trimmedKey)
-        .eq("is_active", true)
-        .single();
-
-      if (keyErr || !keyData) {
-        toast.error("Kalit topilmadi yoki allaqachon ishlatilgan");
+      const { data: ok, error } = await supabase.rpc("activate_key", { p_key: trimmedKey });
+      if (error) throw error;
+      if (!ok) {
+        toast.error("Kalit noto'g'ri, ishlatilgan yoki muddati tugagan");
         return;
       }
-
-      // Check expiry
-      if (keyData.expires_at && new Date(keyData.expires_at) < new Date()) {
-        toast.error("Kalitning amal qilish muddati tugagan");
-        return;
-      }
-
-      // Check if used by another user
-      if (keyData.used_by && keyData.used_by !== user.id) {
-        toast.error("Bu kalit boshqa foydalanuvchi tomonidan ishlatilgan");
-        return;
-      }
-
-      // Activate: mark key used
-      await supabase.from("access_keys").update({
-        used_by: user.id,
-        used_count: (keyData.used_count ?? 0) + 1,
-        used_at: new Date().toISOString(),
-        is_active: false,
-      }).eq("id", keyData.id);
-
-      // Link key to profile
-      await supabase.from("profiles").update({
-        access_key_id: keyData.id,
-        last_login: new Date().toISOString(),
-      }).eq("id", user.id);
 
       // Register device session
       const fp = await getFingerprint();
