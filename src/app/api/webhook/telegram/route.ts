@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     // /start
     if (text === "/start") {
       await sendTelegramMessage(chatId,
-        `👋 <b>InfoMakon botiga xush kelibsiz!</b>\n\n📚 Bu bot orqali:\n• To'lov tasdiqlash\n• Kirish kaliti olish\n\n🌐 Platforma: <a href="${process.env.NEXT_PUBLIC_APP_URL}">${process.env.NEXT_PUBLIC_APP_URL}</a>`
+        `👋 <b>InfoMakon botiga xush kelibsiz!</b>\n\n📚 Attestatsiyaga tayyorgarlik platformasi.\n🔑 Kirish kalitini admindan olasiz.\n\n🌐 Platforma: <a href="${process.env.NEXT_PUBLIC_APP_URL}">${process.env.NEXT_PUBLIC_APP_URL}</a>`
       );
       return NextResponse.json({ ok: true });
     }
