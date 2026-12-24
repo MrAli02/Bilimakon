@@ -239,7 +239,7 @@ export default function HomePage() {
               { l: "Kirish", h: "/login" },
             ].map(x => (
               <Link key={x.h} href={x.h} className="text-sm transition-colors hover:text-white" style={{ color: "#aab6d6" }}>{x.l}</Link>
-            ))}
+            ))}             <a href="https://t.me/infomakon_robot" target="_blank" rel="noopener noreferrer" className="text-sm transition-colors hover:text-white" style={{ color: "#aab6d6" }}>Telegram orqali aloqa</a>
           </div>
           <p className="text-xs" style={{ color: "#8793b8" }}>
             © {new Date().getFullYear()} {NAME}. Barcha huquqlar himoyalangan.
