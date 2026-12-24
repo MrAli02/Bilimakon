@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
       await say(ok ? "✅ Yuborildi" : "❌ Yuborilmadi");
     }
   } else {
-    const name = [msg.from.first_name, msg.from.last_name].filter(Boolean).join(" ");
+        const name = [msg.from.first_name, msg.from.last_name, msg.from.username && `@${msg.from.username}`].filter(Boolean).join(" ");
     const ok = await tg("copyMessage", {
       chat_id: adminId,
       from_chat_id: chatId,
