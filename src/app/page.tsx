@@ -165,17 +165,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TEST BLOKI */}
+            {/* TEST BLOKI */}
       <section className="px-4 sm:px-6 pb-8 md:pb-16 pt-8 md:pt-20">
         <div
-          className="hero-navy max-w-6xl mx-auto rounded-[28px] p-5 md:p-10 lg:p-12 grid lg:grid-cols-[auto_1fr_1fr_auto] gap-5 md:gap-8 items-center"
+          className="hero-navy max-w-6xl mx-auto rounded-[28px] p-5 md:p-10 lg:p-12 grid lg:grid-cols-2 gap-8 items-center"
           style={{ boxShadow: "0 30px 70px rgba(5,13,36,0.35)" }}
         >
-          <GraduationCap size={72} color="#93c5fd" strokeWidth={1.3} className="hidden lg:block" />
           <div>
+            <GraduationCap size={48} color="#93c5fd" strokeWidth={1.3} className="mb-4" />
             <h2 className="text-2xl md:text-4xl font-bold text-white leading-tight">Attestatsiyaga ishonch bilan kiring</h2>
             <p className="mt-4 text-base leading-relaxed" style={{ color: "#c7d2ee" }}>
-              Bilimlaringizni sinab ko&apos;ring, imtihonga tayyorlaning va muvaffaqiyatga erishing!
+              Attestatsiya darajasidagi savollar bilan bilimingizni sinang.
             </p>
             <Link
               href="/register"
@@ -185,35 +185,53 @@ export default function HomePage() {
               Testni boshlash <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="panel-glass rounded-2xl p-5">
-            <div className="flex items-center justify-between text-xs" style={{ color: "#aab6d6" }}>
-              <span className="inline-flex items-center gap-2"><BarChart3 size={14} color="#60a5fa" /> Ta&apos;lim testi</span>
-              <Link href="/tests" className="inline-flex items-center gap-1 hover:text-white">Barchasini ko&apos;rish <ArrowRight size={12} /></Link>
-            </div>
-            <p className="mt-3 text-base font-bold text-white">1. Informatika fani nima?</p>
-            <div className="mt-3 space-y-2">
-              {[
-                { t: "A) Matematika fani", ok: false },
-                { t: "B) Axborot texnologiyalari fani", ok: true },
-                { t: "C) Kimyo fani", ok: false },
-              ].map(o => (
-                <div
-                  key={o.t}
-                  className="flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-white"
-                  style={o.ok
-                    ? { background: "rgba(16,185,129,0.18)", border: "1px solid rgba(52,211,153,0.8)" }
-                    : { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.16)" }}
-                >
-                  {o.t}
-                  {o.ok && <CheckCircle2 size={18} style={{ color: "#34d399" }} />}
-                </div>
-              ))}
+
+          {/* iPhone ko'rinishi */}
+          <div
+            className="mx-auto w-full max-w-[320px] rounded-[52px] p-[10px]"
+            style={{ background: "#05070d", border: "2px solid #4b5563", boxShadow: "0 30px 60px rgba(0,0,0,0.5)" }}
+          >
+            <div className="rounded-[42px] px-4 pt-3 pb-3" style={{ background: "#0b1a45" }}>
+              <div className="mx-auto h-7 w-28 rounded-full bg-black" />
+
+              <div className="mt-6 flex items-center justify-between text-xs" style={{ color: "#aab6d6" }}>
+                <span className="inline-flex items-center gap-2"><BarChart3 size={14} color="#60a5fa" /> Namuna savol</span>
+                <span>Informatika</span>
+              </div>
+
+              <p className="mt-4 text-[15px] font-bold leading-snug text-white">
+                192.168.10.75/26 manzili qaysi tarmoqqa tegishli?
+              </p>
+
+              <div className="mt-4 space-y-2.5">
+                {[
+                  { t: "A) 192.168.10.0", ok: false },
+                  { t: "B) 192.168.10.64", ok: true },
+                  { t: "C) 192.168.10.128", ok: false },
+                  { t: "D) 192.168.10.192", ok: false },
+                ].map(o => (
+                  <div
+                    key={o.t}
+                    className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-white"
+                    style={o.ok
+                      ? { background: "rgba(16,185,129,0.18)", border: "1px solid rgba(52,211,153,0.8)" }
+                      : { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.16)" }}
+                  >
+                    {o.t}
+                    {o.ok && <CheckCircle2 size={18} style={{ color: "#34d399" }} />}
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-4 text-xs leading-relaxed" style={{ color: "#aab6d6" }}>
+                💡 /26 tarmog&apos;ida 64 ta manzil bor. 75 soni 64–127 oralig&apos;ida.
+              </p>
+              <div className="mx-auto mt-6 h-1 w-28 rounded-full bg-white/70" />
             </div>
           </div>
-          <GraduationCap size={96} color="#60a5fa" strokeWidth={1.2} className="hidden lg:block" />
         </div>
       </section>
-
+      
       {/* CHAQIRIQ */}
       <section className="px-4 sm:px-6 pb-8 md:pb-16">
         <div
