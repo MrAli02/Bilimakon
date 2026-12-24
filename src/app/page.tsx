@@ -165,73 +165,46 @@ export default function HomePage() {
         </div>
       </section>
 
-            {/* TEST BLOKI */}
-      <section className="px-4 sm:px-6 pb-8 md:pb-16 pt-8 md:pt-20">
-        <div
-          className="hero-navy max-w-6xl mx-auto rounded-[28px] p-5 md:p-10 lg:p-12 grid lg:grid-cols-2 gap-8 items-center"
-          style={{ boxShadow: "0 30px 70px rgba(5,13,36,0.35)" }}
-        >
-          <div>
-            <GraduationCap size={48} color="#93c5fd" strokeWidth={1.3} className="mb-4" />
+      {/* TEST BLOKI */}
+      <section className="px-3 sm:px-6 pb-8 md:pb-16 pt-8 md:pt-20">
+        <div className="glass-nav max-w-6xl mx-auto rounded-[32px] p-4 md:p-10 grid lg:grid-cols-2 gap-5 md:gap-10 items-center">
+          <div className="px-1">
             <h2 className="text-2xl md:text-4xl font-bold text-white leading-tight">Attestatsiyaga ishonch bilan kiring</h2>
-            <p className="mt-4 text-base leading-relaxed" style={{ color: "#c7d2ee" }}>
+            <p className="mt-3 text-base leading-relaxed text-[#e2e9fb]">
               Attestatsiya darajasidagi savollar bilan bilimingizni sinang.
             </p>
-            <Link
-              href="/register"
-              className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold bg-white transition-all hover:-translate-y-0.5"
-              style={{ color: "#0a1a45" }}
-            >
+            <Link href="/register" className="btn-primary mt-5 !px-7 !py-3.5 !rounded-full">
               Testni boshlash <ArrowRight size={16} />
             </Link>
           </div>
 
-          {/* iPhone ko'rinishi */}
-          <div
-            className="mx-auto w-full max-w-[320px] rounded-[52px] p-[10px]"
-            style={{ background: "#05070d", border: "2px solid #4b5563", boxShadow: "0 30px 60px rgba(0,0,0,0.5)" }}
-          >
-            <div className="rounded-[42px] px-4 pt-3 pb-3" style={{ background: "#0b1a45" }}>
-              <div className="mx-auto h-7 w-28 rounded-full bg-black" />
-
-              <div className="mt-6 flex items-center justify-between text-xs" style={{ color: "#aab6d6" }}>
-                <span className="inline-flex items-center gap-2"><BarChart3 size={14} color="#60a5fa" /> Namuna savol</span>
-                <span>Informatika</span>
-              </div>
-
-              <p className="mt-4 text-[15px] font-bold leading-snug text-white">
-                192.168.10.75/26 manzili qaysi tarmoqqa tegishli?
-              </p>
-
-              <div className="mt-4 space-y-2.5">
-                {[
-                  { t: "A) 192.168.10.0", ok: false },
-                  { t: "B) 192.168.10.64", ok: true },
-                  { t: "C) 192.168.10.128", ok: false },
-                  { t: "D) 192.168.10.192", ok: false },
-                ].map(o => (
-                  <div
-                    key={o.t}
-                    className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-white"
-                    style={o.ok
-                      ? { background: "rgba(16,185,129,0.18)", border: "1px solid rgba(52,211,153,0.8)" }
-                      : { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.16)" }}
-                  >
-                    {o.t}
-                    {o.ok && <CheckCircle2 size={18} style={{ color: "#34d399" }} />}
-                  </div>
-                ))}
-              </div>
-
-              <p className="mt-4 text-xs leading-relaxed" style={{ color: "#aab6d6" }}>
-                💡 /26 tarmog&apos;ida 64 ta manzil bor. 75 soni 64–127 oralig&apos;ida.
-              </p>
-              <div className="mx-auto mt-6 h-1 w-28 rounded-full bg-white/70" />
+          <div className="rounded-3xl p-4 border border-white/25 bg-[#0a1a45]/60 backdrop-blur-xl">
+            <div className="flex items-center gap-2 text-xs text-[#cfe0ff]">
+              <BarChart3 size={14} /> Namuna savol
+            </div>
+            <p className="mt-3 text-[15px] font-bold leading-snug text-white">
+              192.168.10.75/26 manzili qaysi tarmoqqa tegishli?
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              {[
+                { t: "192.168.10.0", ok: false },
+                { t: "192.168.10.64", ok: true },
+                { t: "192.168.10.128", ok: false },
+                { t: "192.168.10.192", ok: false },
+              ].map(o => (
+                <div
+                  key={o.t}
+                  className={`flex items-center justify-between gap-1 rounded-2xl p-3 min-h-[64px] text-[13px] font-semibold text-white border ${o.ok ? "border-emerald-400 bg-emerald-500/25" : "border-white/25 bg-white/10"}`}
+                >
+                  {o.t}
+                  {o.ok && <CheckCircle2 size={16} className="text-emerald-400 flex-shrink-0" />}
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
-      
+
       {/* CHAQIRIQ */}
       <section className="px-4 sm:px-6 pb-8 md:pb-16">
         <div
