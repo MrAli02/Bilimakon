@@ -11,7 +11,7 @@ interface Message {
   time: string;
 }
 
-const DAILY_LIMIT = 10;
+const DAILY_LIMIT = 20;
 
 const SUGGESTIONS = [
   "Algoritm nima?",
@@ -157,7 +157,7 @@ export default function AIMentorPage() {
           style={{ background: "rgba(239,68,68,0.06)", border: "1px solid rgba(239,68,68,0.2)" }}>
           <AlertCircle size={17} className="text-red-500 flex-shrink-0" />
           <p className="text-sm" style={{ color: "var(--text-primary)" }}>
-            Bugungi AI Mentor limiti tugadi <span className="font-bold">({DAILY_LIMIT}/10)</span>.
+            Bugungi AI Mentor limiti tugadi <span className="font-bold">({DAILY_LIMIT}/{DAILY_LIMIT})</span>.
             Ertaga yangilanadi.
           </p>
         </div>
