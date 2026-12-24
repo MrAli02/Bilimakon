@@ -147,8 +147,8 @@ export default function DashboardSidebar({ profile }: { profile: Profile | null 
       </button>
       {open && (
         <>
-          <div className="lg:hidden fixed inset-0 bg-black/50 z-40 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <aside className="lg:hidden fixed inset-y-0 left-0 w-72 z-50 flex flex-col">
+          <div className="lg:hidden fixed inset-0 bg-black/50 z-[60] backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <aside className="lg:hidden fixed inset-y-0 left-0 w-72 z-[70] flex flex-col">
             <SidebarContent profile={profile} onClose={() => setOpen(false)} />
           </aside>
         </>

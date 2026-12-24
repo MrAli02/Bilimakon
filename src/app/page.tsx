@@ -167,7 +167,8 @@ export default function HomePage() {
 
       {/* TEST BLOKI */}
       <section className="px-3 sm:px-6 pb-8 md:pb-16 pt-8 md:pt-20">
-        <div className="glass-nav max-w-6xl mx-auto rounded-[32px] p-4 md:p-10 grid lg:grid-cols-2 gap-5 md:gap-10 items-center">
+        <div className="max-w-6xl mx-auto rounded-[32px] p-4 md:p-10 grid lg:grid-cols-2 gap-5 md:gap-10 items-center border border-white/30"
+          style={{ background: "linear-gradient(135deg, #14285a, #35568f)", boxShadow: "0 20px 50px rgba(5,13,36,0.3)" }}>
           <div className="px-1">
             <h2 className="text-2xl md:text-4xl font-bold text-white leading-tight">Attestatsiyaga ishonch bilan kiring</h2>
             <p className="mt-3 text-base leading-relaxed text-[#e2e9fb]">
